@@ -1,7 +1,6 @@
 #include <iostream>
 #include <vector>
 #include <queue>
-#include <cstring>
 using namespace std;
 constexpr int maxn = 1e4 + 10;
 struct node {
