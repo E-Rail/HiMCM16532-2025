@@ -5,23 +5,29 @@
 using namespace std;
 constexpr int maxn = 1e4 + 10;
 struct node {
-    int id, weight;
+    int id;
+    double weight;
     bool operator<(const node &r) const {
         return weight > r.weight;
     }
-    node(const int i, const int w) : id(i), weight(w) {}
+    node(const int i, const double w) : id(i), weight(w) {}
 };
 vector<node> e[maxn];
-int dis[maxn];
+double dis[maxn];
 bool vis[maxn];
 priority_queue<node> pq;
-int prim(const int n) {
-    memset(dis, 0x3f, sizeof(dis));
+double prim(const int n) {
+    for (int i = 1; i <= n; i++) {
+        dis[i] = 1e9;
+        vis[i] = false;
+    }
     dis[1] = 0;
     pq.emplace(1, 0);
-    int res = 0, cnt = 1;
+    int cnt = 1;
+    double res = 0;
     while (!pq.empty() && cnt <= n) {
-        int u = pq.top().id, w = pq.top().weight;
+        const int u = pq.top().id;
+        const double w = pq.top().weight;
         pq.pop();
         if (vis[u]) continue;
         vis[u] = true;
@@ -46,8 +52,8 @@ int main() {
         e[u].emplace_back(v, w);
         e[v].emplace_back(u, w);
     }
-    const int ans = prim(n);
-    if (ans == -1) printf("orz\n");
-    else printf("%d\n", ans);
+    const double ans = prim(n);
+    if (ans == -1) printf("No total evacuation answer!\n");
+    else printf("Total evacuation time: %.3lfs (beta)\n", ans);
     return 0;
 }
