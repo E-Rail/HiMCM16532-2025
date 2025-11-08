@@ -29,7 +29,7 @@ double prim(const int n) {
         const double w = pq.top().weight;
         pq.pop();
         if (vis[u]) continue;
-        printf("%d %d %.3lf\n", prev, u, w);
+        printf("From: %d To: %d Time: %.3lfs (3 s.f.)\n", prev, u, w);
         vis[u] = true;
         cnt++;
         res += w;
