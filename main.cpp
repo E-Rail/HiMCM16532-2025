@@ -3,6 +3,7 @@
 #include <queue>
 using namespace std;
 constexpr int maxn = 1e4 + 10;
+constexpr double eps = 1e-8;
 struct node {
     int id;
     double weight;
@@ -46,13 +47,14 @@ int main() {
     int n, m;
     scanf("%d%d", &n, &m);
     for (int i = 1; i <= m; i++) {
-        int u, v, w;
-        scanf("%d%d%d", &u, &v, &w);
+        int u, v;
+        double w;
+        scanf("%d%d%lf", &u, &v, &w);
         e[u].emplace_back(v, w);
         e[v].emplace_back(u, w);
     }
     const double ans = prim(n);
-    if (ans == -1) printf("No total evacuation answer!\n");
-    else printf("Total evacuation time: %.3lfs (beta)\n", ans);
+    if (abs(ans + 1) <= eps) printf("No total evacuation answer!\n");
+    else printf("Total evacuation time: %.3lfs (3 s.f.)\n", ans);
     return 0;
 }
