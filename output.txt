@@ -1,9 +1,18 @@
+Array Cut in Half: (3 s.f.)
+17500.000 150.000 85.000 7.000 6000.000 42.500 
+45.000 7.000 4.000 4500.000 7000.000 8.500 
+9000.000 45.000 2000.000 4500.000 6000.000 
+7000.000 7000.000 2000.000 35.000 
+9000.000 14000.000 8.500 
+4.500 150.000 
+7000.000 
+
 From: 1 To: 1 Time: 0.000s (3 s.f.)
-From: 1 To: 8 Time: 10.000s (3 s.f.)
-From: 8 To: 4 Time: 14.000s (3 s.f.)
-From: 4 To: 6 Time: 3.500s (3 s.f.)
-From: 4 To: 5 Time: 7.000s (3 s.f.)
+From: 1 To: 5 Time: 7.000s (3 s.f.)
 From: 5 To: 2 Time: 4.000s (3 s.f.)
-From: 6 To: 7 Time: 9.000s (3 s.f.)
-From: 5 To: 3 Time: 9.000s (3 s.f.)
-Total evacuation time: 56.500s (3 s.f.)
+From: 2 To: 4 Time: 7.000s (3 s.f.)
+From: 5 To: 8 Time: 8.500s (3 s.f.)
+From: 1 To: 7 Time: 42.500s (3 s.f.)
+From: 7 To: 6 Time: 4.500s (3 s.f.)
+From: 5 To: 3 Time: 45.000s (3 s.f.)
+Total evacuation time: 118.500s (3 s.f.)

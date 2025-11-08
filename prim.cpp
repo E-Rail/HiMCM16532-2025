@@ -6,6 +6,7 @@ struct node {
     int id, prev;
     double weight;
     bool operator<(const node &r) const {
+        if (weight == r.weight) return id > r.id;
         return weight > r.weight;
     }
     node(const int p, const int i, const double w) : id(i), prev(p), weight(w) {}
