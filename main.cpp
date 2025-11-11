@@ -6,7 +6,7 @@ double pi = 3.14159265358979323846;
 double map[maxn][maxn];
 int main() {
     freopen("input.txt", "r", stdin);
-    freopen("Q2.txt", "w", stdout);
+    freopen("output.txt", "w", stdout);
     int n, m, seed;
     double v0, t0;
     scanf("%d%d%lf%lf%d", &n, &m, &v0, &t0, &seed);
