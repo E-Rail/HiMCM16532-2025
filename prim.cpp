@@ -1,6 +1,5 @@
 #include <vector>
 #include <queue>
-using namespace std;
 constexpr int maxn = 1e4 + 10;
 struct node {
     int id, prev;
@@ -11,26 +10,35 @@ struct node {
     }
     node(const int p, const int i, const double w) : id(i), prev(p), weight(w) {}
 };
-vector<node> e[maxn];
+std::vector<node> e[maxn];
+std::vector<node> tree[maxn];
 double dis[maxn];
 bool vis[maxn];
-priority_queue<node> pq;
+std::priority_queue<node> pq;
 double prim(const int n) {
     for (int i = 1; i <= n; i++) {
         dis[i] = 1e9;
         vis[i] = false;
+        tree[i].clear();
     }
+    while (!pq.empty()) pq.pop();
     dis[1] = 0;
-    pq.emplace(1, 1, 0);
-    int cnt = 1;
+    pq.emplace(0, 1, 0);
+    int cnt = 0;
     double res = 0;
-    while (!pq.empty() && cnt <= n) {
+    while (!pq.empty() && cnt < n) {
         const int prev = pq.top().prev;
         const int u = pq.top().id;
         const double w = pq.top().weight;
         pq.pop();
         if (vis[u]) continue;
-        printf("From: %d To: %d Time: %.3lfs (3 s.f.)\n", prev, u, w);
+        if (prev != 0) {
+            tree[prev].emplace_back(prev, u, w);
+            tree[u].emplace_back(u, prev, w);
+            printf("From: %d To: %d Time: %.3lfs (3 s.f.)\n", prev, u, w);
+        } else {
+            printf("Root: %d\n", u);
+        }
         vis[u] = true;
         cnt++;
         res += w;
