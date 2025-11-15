@@ -23,8 +23,8 @@ void GetWorkRoute(const int cur, const int father, const int worker) {
         }
     }
 }
-void cut_graph(const int n, const int m) {
-    get_centroids(n);
+void cut_graph(const int rooms, const int workers) {
+    get_centroids(rooms);
     printf("Centroids: ");
     for (const int c : centroids) {
         printf("%d ", c);
@@ -33,7 +33,7 @@ void cut_graph(const int n, const int m) {
     const int root = centroids[0];
     sweep(root, 0);
     sort(SweepTime[root].begin(), SweepTime[root].end(), std::greater<double>());
-    for (int i = 1; i <= m; i++) {
+    for (int i = 1; i <= workers; i++) {
         WorkLoad.emplace(0, i, 0);
     }
     for (int i = 0; i < SweepTime[root].size(); i++) {
@@ -44,7 +44,7 @@ void cut_graph(const int n, const int m) {
         WorkRoute[top.id].emplace_back(tree[root][i].id);
         GetWorkRoute(tree[root][i].id, root, top.id);
     }
-    for (int i = 1; i <= m; i++) {
+    for (int i = 1; i <= workers; i++) {
         node top = WorkLoad.top();
         WorkLoad.pop();
         printf("Worker %d: ", i);

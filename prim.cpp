@@ -35,9 +35,7 @@ double prim(const int n) {
         if (prev != 0) {
             tree[prev].emplace_back(prev, u, w);
             tree[u].emplace_back(u, prev, w);
-            printf("From: %d To: %d Time: %.3lfs (3 s.f.)\n", prev, u, w);
-        } else {
-            printf("Root: %d\n", u);
+            printf("%d %d %.3lf\n", prev, u, w);
         }
         vis[u] = true;
         cnt++;
