@@ -1,6 +1,6 @@
 #include <vector>
 #include <queue>
-constexpr int maxn = 1e4 + 10;
+constexpr int maxn = 1e3 + 10;
 struct node {
     int id, prev;
     double weight;
