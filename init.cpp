@@ -18,7 +18,7 @@ double EdgeAshDensity[maxn][maxn];
 double EdgeVisibility[maxn][maxn];
 double EdgeVisibilityReduction[maxn][maxn];
 double EdgeTime[maxn][maxn];
-int init(const double file) {
+int init(const double file, const double val) {
     if (file == 2) freopen("Q2_input.txt", "r", stdin);
     else if (file == 3.1) freopen("Q3-1_input.txt", "r", stdin);
     else if (file == 3.2) freopen("Q3-2_input.txt", "r", stdin);
@@ -33,7 +33,7 @@ int init(const double file) {
     }
     freopen("./Data/NodeAshDensity.csv", "w", stdout);
     for (int i = 1; i <= nodes; i++) {
-        NodeAshDensity[i] = (double)rand() / RAND_MAX;
+        NodeAshDensity[i] = val;
         printf("%.3lf,", NodeAshDensity[i]);
     }
     freopen("./Data/NodeVisibility.csv", "w", stdout);
@@ -62,14 +62,14 @@ int init(const double file) {
     }
     freopen("./Data/NodePeople.csv", "w", stdout);
     for (int i = 1; i <= nodes; i++) {
-        NodePeople[i] = rand() % 20 + 1;
+        NodePeople[i] = 3;
         printf("%d,", NodePeople[i]);
     }
     freopen("./Data/NodeRescueTime.csv", "w", stdout);
     for (int i = 1; i <= nodes; i++) {
         for (int j = 1; j <= NodePeople[i]; j++) {
             constexpr double PeopleEfficiency[] = {0, 0.5, 0.999};
-            int type = rand() % 3;
+            int type = 0;
             NodeRescueTime[i] += t0 * (1 + PeopleEfficiency[type]) / (NodeRescueEfficiency[i]);
         }
         printf("%.3lf,", NodeRescueTime[i]);
@@ -86,7 +86,7 @@ int init(const double file) {
             else if (i == j) printf("0,");
             else if (j < i) printf("%.3lf,", EdgeVolumeProportion[j][i]);
             else {
-                EdgeVolumeProportion[i][j] = (double)rand() / RAND_MAX;
+                EdgeVolumeProportion[i][j] = 0.01;
                 printf("%.3lf,", EdgeVolumeProportion[i][j]);
             }
         }
@@ -115,7 +115,7 @@ int init(const double file) {
             else if (i == j) printf("0,");
             else if (j < i) printf("%.3lf,", EdgeAshDensity[j][i]);
             else {
-                EdgeAshDensity[i][j] = (double)rand() / RAND_MAX;
+                EdgeAshDensity[i][j] = val;
                 printf("%.3lf,", EdgeAshDensity[i][j]);
             }
         }
