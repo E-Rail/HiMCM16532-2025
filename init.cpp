@@ -1,9 +1,10 @@
 #include <iostream>
 #include <random>
-#include "bricks.cpp"
+#include "floyd.cpp"
 constexpr double eps = 1e-8;
 constexpr double pi = 3.14159265358979323846;
 double map[maxn][maxn];
+std::vector<int> exits;
 double NodeAshDensity[maxn];
 double NodeVisibility[maxn];
 double NodeVisibilityReduction[maxn];
@@ -17,12 +18,19 @@ double EdgeAshDensity[maxn][maxn];
 double EdgeVisibility[maxn][maxn];
 double EdgeVisibilityReduction[maxn][maxn];
 double EdgeTime[maxn][maxn];
-int main() {
-    freopen("Q2_input.txt", "r", stdin);
-    int nodes, workers, seed;
+int init(const double file) {
+    if (file == 2) freopen("Q2_input.txt", "r", stdin);
+    else if (file == 3.1) freopen("Q3-1_input.txt", "r", stdin);
+    else if (file == 3.2) freopen("Q3-2_input.txt", "r", stdin);
+    int nodes, workers, exit_num, seed;
     double v0, t0;
-    scanf("%d%d%lf%lf%d", &nodes, &workers, &v0, &t0, &seed);
+    scanf("%d%d%d%lf%lf%d", &nodes, &workers, &exit_num, &v0, &t0, &seed);
     srand(seed);
+    for (int i = 1; i <= exit_num; i++) {
+        int id;
+        scanf("%d", &id);
+        exits.emplace_back(id);
+    }
     freopen("./Data/NodeAshDensity.csv", "w", stdout);
     for (int i = 1; i <= nodes; i++) {
         NodeAshDensity[i] = (double)rand() / RAND_MAX;
@@ -60,10 +68,11 @@ int main() {
     freopen("./Data/NodeRescueTime.csv", "w", stdout);
     for (int i = 1; i <= nodes; i++) {
         for (int j = 1; j <= NodePeople[i]; j++) {
-            constexpr double PeopleEfficiency[] = {0.5, 0.8, 0.999};
-            RescueTime[i] += t0  * (1 + PeopleEfficiency[rand() % 4]) / (1 + NodeRescueEfficiency[i]);
+            constexpr double PeopleEfficiency[] = {0, 0.5, 0.999};
+            int type = rand() % 3;
+            NodeRescueTime[i] += t0 * (1 + PeopleEfficiency[type]) / (NodeRescueEfficiency[i]);
         }
-        printf("%.3lf,", RescueTime[i]);
+        printf("%.3lf,", NodeRescueTime[i]);
     }
     for (int i = 1; i <= nodes; i++) {
         for (int j = 1; j <= nodes; j++) {
@@ -164,9 +173,19 @@ int main() {
     }
     printf("\n");
     const double ans = prim(nodes);
-    freopen("./Data/Worker.txt", "w", stdout);
-    if (abs(ans + 1) >= eps) {
-        cut_graph(nodes, workers);
+    if (abs(ans + 1) <= eps) return -1;
+    for (int i = 1; i <= nodes; i++) {
+        for (int j = 1; j <= nodes; j++) {
+            min_dis[i][j] = map[i][j];
+        }
     }
-    return 0;
+    floyd(nodes);
+    freopen("./Data/Min_Dis.txt", "w", stdout);
+    for (int i = 1; i <= nodes; i++) {
+        for (int j = 1; j <= nodes; j++) {
+            printf("%.3lf ", min_dis[i][j]);
+        }
+        printf("\n");
+    }
+    return nodes;
 }

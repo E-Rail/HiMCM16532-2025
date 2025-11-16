@@ -4,11 +4,11 @@ double map[maxn][maxn];
 double stair_dis[maxn][maxn];
 double res[maxn][maxn];
 int main() {
-    freopen("original.txt", "r", stdin);
-    freopen("Q3_input.txt", "w", stdout);
-    int floors, rooms, stairs, workers, seed;
-    scanf("%d%d%d%d%d", &floors, &rooms, &stairs, &workers, &seed);
-    printf("%d %d %d %d\n", (rooms + stairs) * floors, workers, 2, 3, seed);
+    freopen("Q3-1_original.txt", "r", stdin);
+    freopen("Q3-1_input.txt", "w", stdout);
+    int floors, rooms, stairs, exits, workers, seed;
+    scanf("%d%d%d%d%d%d", &floors, &rooms, &stairs, &exits, &workers, &seed);
+    printf("%d %d %d %d %d %d\n", (rooms + stairs) * floors, workers, exits, 2, 3, seed);
     srand(seed);
     for (int i = 1; i <= rooms; i++) {
         for (int j = 1; j <= rooms; j++) {
@@ -26,7 +26,7 @@ int main() {
         for (int j = 1; j <= (rooms + stairs) * floors; j++) {
             res[i][j] = 1e9;
         }
-w    }
+    }
     for (int i = 1; i <= floors; i++) {
         for (int j = 1; j <= rooms; j++) {
             for (int k = 1; k <= rooms; k++) {
