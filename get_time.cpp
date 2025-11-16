@@ -2,24 +2,7 @@
 int part[maxn];
 double TimeForPart[maxn];
 std::vector<int> parts[maxn];
-void delete_sides(const int u, const int prev) {
-    for (auto it = tree[u].begin(); it != tree[u].end(); ++it) {
-        const int v = it->id;
-        if (v == prev) continue;
-        if (part[v] != part[u]) {
-            it->id = -1;
-        }
-        delete_sides(v, u);
-    }
-}
-void dfs_time(const int u, const int prev) {
-    for (const auto v : tree[u]) {
-        if (v.id == prev || v.id == -1) continue;
-        dfs_time(v.id, u);
-        TimeForPart[part[u]] += v.weight + NodeRescueTime[v.id] + NodeSearchTime[v.id];
-    }
-}
-extern "C" void get_time(const int nodes) {
+void get_time(const int nodes) {
     freopen("./Data/Parts.txt", "r", stdin);
     freopen("./Data/WorkerTime.txt", "w", stdout);
     int max_part;
@@ -28,7 +11,6 @@ extern "C" void get_time(const int nodes) {
         scanf("%d", &part[i]);
         parts[part[i]].emplace_back(i);
     }
-    delete_sides(1, 0);
     for (int i = 0; i < max_part; i++) {
         int root = -1;
         double MinDisToExit = 1e9;
@@ -42,9 +24,18 @@ extern "C" void get_time(const int nodes) {
                 MinDisToExit = DisToExit;
             }
         }
-        dfs_time(root, 0);
-        TimeForPart[i] += MinDisToExit + NodeRescueTime[root] + NodeSearchTime[root];
-        printf("%.3lf,", TimeForPart[i]);
+        for (int j : parts[i]) {
+             for (int k : parts[i]) {
+                 for (auto l : tree[j]) {
+                     if (k == l.id) {
+                         TimeForPart[i] += l.weight;
+                     }
+                 }
+             }
+            TimeForPart[i] += NodeRescueTime[j] + 2 * NodeSearchTime[j];
+        }
+        TimeForPart[i] += MinDisToExit;
+        printf("Root: %d, Time: %.3lf\n", root, TimeForPart[i]);
     }
 }
 int main() {
