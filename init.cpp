@@ -1,15 +1,23 @@
-#include <iostream>
-#include <random>
 #include "floyd.cpp"
 constexpr double eps = 1e-8;
 constexpr double pi = 3.14159265358979323846;
 double map[maxn][maxn];
 std::vector<int> exits;
+double AshDensity[maxn] = {0, 
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0.7, 0, 0.1, 0, 0, 0.3, 0,
+};
 double NodeAshDensity[maxn];
 double NodeVisibility[maxn];
 double NodeVisibilityReduction[maxn];
 double NodeSearchTime[maxn];
 double NodeRescueEfficiency[maxn];
+int People[maxn] = {0,
+    4, 13, 21, 19, 34, 20, 18, 25, 11, 71,
+    17, 15, 18, 33, 77, 25, 24, 27, 27, 55,
+    10, 16, 27, 4, 54, 11, 26, 26, 10, 38
+};
 int NodePeople[maxn];
 double NodeRescueTime[maxn];
 double EdgeVolumeProportion[maxn][maxn];
@@ -33,7 +41,7 @@ int init(const double file) {
     }
     freopen("./Data/NodeAshDensity.csv", "w", stdout);
     for (int i = 1; i <= nodes; i++) {
-        NodeAshDensity[i] = (double)rand() / RAND_MAX;
+        NodeAshDensity[i] = AshDensity[i];
         printf("%.3lf,", NodeAshDensity[i]);
     }
     freopen("./Data/NodeVisibility.csv", "w", stdout);
@@ -62,7 +70,7 @@ int init(const double file) {
     }
     freopen("./Data/NodePeople.csv", "w", stdout);
     for (int i = 1; i <= nodes; i++) {
-        NodePeople[i] = rand() % 20 + 1;
+        NodePeople[i] = People[i];
         printf("%d,", NodePeople[i]);
     }
     freopen("./Data/NodeRescueTime.csv", "w", stdout);
