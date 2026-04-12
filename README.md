@@ -1,3 +1,3 @@
-# HiMCM-2025-Team-16532
+# HiMCM16532-2025
 
-This is the HiMCM 2025 Team 16532 official code repository! This repository is permanantly private! If you see this repository without the consent or agreement from the owner of this repository ([@E-Rail](https://github.com/E-Rail)), please [put an issue](https://github.com/E-Rail/HiMCM-2025-Team-16532/issues) on the repository to fix the issue. 
+This is the group repo for group 16532 during the HiMCM 2025 Contest.
